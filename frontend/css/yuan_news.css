@@ -262,18 +262,39 @@ body {
     rgba(255, 255, 255, 0.03);
 }
 
-.yuan_news_item__badge {
-  flex: 0 0 52px;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
+.yuan_news_item__cover-wrap {
+  position: relative;
+  flex: 0 0 132px;
+  width: 132px;
+  height: 96px;
   border-radius: 14px;
-  font-size: 15px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.yuan_news_item__cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.yuan_news_item:hover .yuan_news_item__cover {
+  transform: scale(1.06);
+}
+
+.yuan_news_item__no {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, var(--yuan_red), var(--yuan_orange));
-  box-shadow: 0 8px 18px rgba(255, 0, 54, 0.28);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
 }
 
 .yuan_news_item__body {
@@ -428,11 +449,10 @@ body {
     gap: 14px;
   }
 
-  .yuan_news_item__badge {
-    flex-basis: 44px;
-    width: 44px;
-    height: 44px;
-    font-size: 13px;
+  .yuan_news_item__cover-wrap {
+    flex-basis: 96px;
+    width: 96px;
+    height: 76px;
   }
 
   .yuan_news_item__title {

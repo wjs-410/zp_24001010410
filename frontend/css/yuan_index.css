@@ -214,6 +214,22 @@ body {
   color: var(--yuan_text_dim);
 }
 
+.yuan_hero_media {
+  margin: 0 0 clamp(28px, 4vw, 40px);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--yuan_line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: yuan_rise 0.8s ease both;
+}
+
+.yuan_hero_media__img {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 26vw, 280px);
+  object-fit: cover;
+}
+
 /* 页面导航卡片 */
 .yuan_nav {
   display: grid;

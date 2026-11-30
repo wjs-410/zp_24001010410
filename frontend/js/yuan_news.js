@@ -14,6 +14,21 @@
   let yuan_allNews = [];
   let yuan_currentCategory = "全部";
 
+  // 各分类对应的封面图（图片位于 frontend/images/）
+  const yuan_coverMap = {
+    "平台动态": "images/news-platform.jpg",
+    "品牌资讯": "images/news-brand.jpg",
+    "技术前沿": "images/news-tech.jpg",
+    "物流仓储": "images/news-logistics.jpg",
+    "消费趋势": "images/news-trend.jpg",
+    "营销活动": "images/news-marketing.jpg"
+  };
+  const yuan_defaultCover = "images/news-platform.jpg";
+
+  function yuan_coverOf(yuan_category) {
+    return yuan_coverMap[yuan_category] || yuan_defaultCover;
+  }
+
   // HTML 转义，避免注入
   function yuan_escapeHtml(yuan_value) {
     return String(yuan_value == null ? "" : yuan_value)
@@ -140,7 +155,11 @@
         return (
           '<article class="yuan_news_item' + yuan_featuredClass + '" style="animation-delay:' +
           (yuan_index * 0.04).toFixed(2) + 's">' +
-            '<div class="yuan_news_item__badge">' + String(yuan_index + 1).padStart(2, "0") + "</div>" +
+            '<div class="yuan_news_item__cover-wrap">' +
+              '<img class="yuan_news_item__cover" src="' + yuan_coverOf(yuan_item.yuan_category) +
+              '" alt="' + yuan_escapeHtml(yuan_item.yuan_category) + '配图" loading="lazy" />' +
+              '<span class="yuan_news_item__no">' + String(yuan_index + 1).padStart(2, "0") + "</span>" +
+            "</div>" +
             '<div class="yuan_news_item__body">' +
               '<div class="yuan_news_item__top">' +
                 '<span class="yuan_news_tag">' + yuan_escapeHtml(yuan_item.yuan_category) + "</span>" +
