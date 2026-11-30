@@ -98,3 +98,15 @@ Wangjiashi_database.md：每次建表、改表或插入数据后，
 ```text
 完成一个新闻列表的设计与实现，包括建立数据库表，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件中记录。所有修改的文件都在frontend目录，不修改任何backend目录，使用supabase mcp。
 ```
+
+---
+
+## 2026-11-30
+
+- 时间：2026-11-30
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建database.html页面，输入用户名，密码，链接数据库，成功和错误都有提示。
+```

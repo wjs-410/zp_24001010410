@@ -74,3 +74,49 @@ values
 select count(*) as total from public.yuan_news;
 -- 结果：20
 ```
+
+---
+
+## 2026-11-30｜创建数据库连接用户表与校验函数
+
+```sql
+create table if not exists public.yuan_users (
+  yuan_user_id bigint generated always as identity primary key,
+  yuan_username text not null unique,
+  yuan_password text not null,
+  yuan_created_at timestamptz not null default now()
+);
+
+comment on table public.yuan_users is '演示用用户表（数据库连接验证）';
+
+alter table public.yuan_users enable row level security;
+
+-- 不向匿名用户开放表直读，避免账号密码泄露；仅通过函数校验
+create or replace function public.yuan_login(p_username text, p_password text)
+returns boolean
+language sql
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.yuan_users
+    where yuan_username = p_username and yuan_password = p_password
+  );
+$$;
+
+revoke all on function public.yuan_login(text, text) from public;
+grant execute on function public.yuan_login(text, text) to anon, authenticated;
+```
+
+## 2026-11-30｜插入演示账号
+
+```sql
+insert into public.yuan_users (yuan_username, yuan_password)
+values
+('admin','123456'),
+('wangjiashi','24001010410'),
+('tmall','tmall2026'),
+('guest','guest123'),
+('demo','demo123')
+on conflict (yuan_username) do nothing;
+```
