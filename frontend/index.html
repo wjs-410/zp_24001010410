@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+姓名：wangjiashi | 学号：24001010410
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+项目：天猫网页模仿设计（项目类别：模仿）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天猫网页模仿设计 · 首页</title>
+  <link rel="stylesheet" href="css/yuan_index.css" />
+</head>
+<body>
+  <!-- Canvas 背景动画 -->
+  <canvas id="yuan_canvas" class="yuan_canvas"></canvas>
+  <div class="yuan_glow yuan_glow--left"></div>
+  <div class="yuan_glow yuan_glow--right"></div>
+
+  <header class="yuan_header">
+    <div class="yuan_brand">
+      <span class="yuan_brand__logo">T</span>
+      <div class="yuan_brand__text">
+        <h1 class="yuan_brand__title">天猫网页模仿设计</h1>
+        <p class="yuan_brand__subtitle">Tmall Web Imitation · 课程实践项目</p>
+      </div>
+    </div>
+    <ul class="yuan_meta" aria-label="项目信息">
+      <li class="yuan_meta__item"><span class="yuan_meta__label">姓名</span>wangjiashi</li>
+      <li class="yuan_meta__item"><span class="yuan_meta__label">学号</span>24001010410</li>
+      <li class="yuan_meta__item yuan_meta__item--tag"><span class="yuan_meta__label">类别</span>模仿</li>
+    </ul>
+  </header>
+
+  <main class="yuan_main">
+    <section class="yuan_intro">
+      <p class="yuan_intro__eyebrow">PROJECT NAVIGATION</p>
+      <h2 class="yuan_intro__title">页面导航</h2>
+      <p class="yuan_intro__desc">
+        本项目基于原生 HTML / CSS / JavaScript 与 Supabase 构建，
+        下列为本项目所有已完成页面的入口，后续新增页面将在此处追加超链接。
+      </p>
+    </section>
+
+    <nav class="yuan_nav" aria-label="页面链接导航">
+      <a class="yuan_card" href="index.html">
+        <span class="yuan_card__no">01</span>
+        <span class="yuan_card__body">
+          <span class="yuan_card__title">首页</span>
+          <span class="yuan_card__desc">项目介绍与页面导航入口</span>
+        </span>
+        <span class="yuan_card__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <div class="yuan_card yuan_card--ghost" aria-disabled="true">
+        <span class="yuan_card__no">02</span>
+        <span class="yuan_card__body">
+          <span class="yuan_card__title">更多页面开发中</span>
+          <span class="yuan_card__desc">新增页面完成后会在此追加链接</span>
+        </span>
+        <span class="yuan_card__arrow" aria-hidden="true">···</span>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="yuan_footer">
+    <span>© 2026 天猫网页模仿设计</span>
+    <span class="yuan_footer__sep">·</span>
+    <span>wangjiashi · 24001010410</span>
+  </footer>
+
+  <!-- 本地依赖：supabase-js（cdn 下载到本地） -->
+  <script src="js/supabase.min.js"></script>
+  <script src="js/yuan_index.js"></script>
+</body>
+</html>
