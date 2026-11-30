@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+姓名：wangjiashi | 学号：24001010410
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+项目：天猫网页模仿设计（项目类别：模仿）
+页面：新闻列表
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新闻中心 · 天猫网页模仿设计</title>
+  <link rel="stylesheet" href="css/yuan_news.css" />
+</head>
+<body>
+  <div class="yuan_news_glow yuan_news_glow--one"></div>
+  <div class="yuan_news_glow yuan_news_glow--two"></div>
+
+  <header class="yuan_news_header">
+    <a class="yuan_news_back" href="index.html">
+      <span aria-hidden="true">←</span> 返回首页
+    </a>
+    <div class="yuan_news_brand">
+      <span class="yuan_news_brand__logo">T</span>
+      <span class="yuan_news_brand__text">天猫网页模仿设计</span>
+    </div>
+  </header>
+
+  <main class="yuan_news_main">
+    <section class="yuan_news_hero">
+      <p class="yuan_news_hero__eyebrow">NEWS CENTER</p>
+      <h1 class="yuan_news_hero__title">新闻中心</h1>
+      <p class="yuan_news_hero__desc">
+        汇聚天猫与电商行业的最新动态、品牌资讯与消费趋势，数据来自 Supabase 数据库。
+      </p>
+      <div class="yuan_news_hero__stats">
+        <span class="yuan_news_stat">共 <strong id="yuan_news_total">--</strong> 条资讯</span>
+        <span class="yuan_news_stat">更新于 <strong>2026-11</strong></span>
+      </div>
+    </section>
+
+    <section class="yuan_news_toolbar" aria-label="分类筛选">
+      <div class="yuan_news_filters" id="yuan_news_filters">
+        <!-- 分类按钮由 JS 动态渲染 -->
+      </div>
+    </section>
+
+    <section class="yuan_news_list" id="yuan_news_list" aria-live="polite">
+      <!-- 列表内容由 JS 渲染 -->
+      <div class="yuan_news_skeleton" id="yuan_news_skeleton">
+        <div class="yuan_news_skeleton__item"></div>
+        <div class="yuan_news_skeleton__item"></div>
+        <div class="yuan_news_skeleton__item"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_news_footer">
+    <span>© 2026 天猫网页模仿设计</span>
+    <span class="yuan_news_footer__sep">·</span>
+    <span>wangjiashi · 24001010410</span>
+  </footer>
+
+  <!-- 本地依赖与脚本 -->
+  <script src="js/supabase.min.js"></script>
+  <script src="js/yuan_supabaseClient.js"></script>
+  <script src="js/yuan_news.js"></script>
+</body>
+</html>
