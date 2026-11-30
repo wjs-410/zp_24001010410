@@ -16,3 +16,4 @@ Thumbs.db
 
 # 截图 / 临时文件
 .screenshots/
+.trae-html-share-packages/
