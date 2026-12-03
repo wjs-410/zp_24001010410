@@ -75,6 +75,10 @@
       document.getElementById("wangDetailTitle").textContent = "缺少商品 id 参数";
       return;
     }
+    if (!/^\d+$/.test(id)) {
+      document.getElementById("wangDetailTitle").textContent = "商品不存在或已下架";
+      return;
+    }
     var res = await wangApi.getGoods(id);
     if (!res.data) {
       document.getElementById("wangDetailTitle").textContent = "商品不存在或已下架";
