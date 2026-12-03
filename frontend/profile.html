@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：个人中心
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>个人中心 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_shop.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-crumb">
+      <a href="index.html">首页</a><span>/</span><a href="profile.html">个人中心</a>
+    </div>
+
+    <div class="wang-profile-layout" id="wangProfileLayout">
+      <aside class="wang-profile-card">
+        <div class="wang-profile-avatar" id="wangProfileAvatar"><i class="bi bi-person"></i></div>
+        <h2 id="wangProfileName">未登录</h2>
+        <p id="wangProfileEmail">请先登录</p>
+        <div class="wang-profile-quick">
+          <a href="cart.html"><i class="bi bi-cart3"></i>购物车 <b id="wangProfileCart">0</b></a>
+          <a href="favorite.html"><i class="bi bi-heart"></i>收藏 <b id="wangProfileFav">0</b></a>
+          <a href="list.html"><i class="bi bi-grid"></i>去逛逛</a>
+          <a href="javascript:void(0)" id="wangProfileLogout"><i class="bi bi-box-arrow-right"></i>退出登录</a>
+        </div>
+      </aside>
+
+      <main class="wang-profile-main">
+        <h2><i class="bi bi-person-gear"></i> 账户资料</h2>
+        <form id="wangProfileForm" autocomplete="off">
+          <div class="wang-profile-grid">
+            <div class="wang-field">
+              <label>用户名</label>
+              <input class="wang-input" type="text" id="wangProfileUsername" disabled />
+            </div>
+            <div class="wang-field">
+              <label>昵称</label>
+              <input class="wang-input" type="text" id="wangProfileNickname" placeholder="请输入昵称" />
+            </div>
+            <div class="wang-field">
+              <label>手机号</label>
+              <input class="wang-input" type="text" id="wangProfilePhone" placeholder="请输入手机号" maxlength="11" />
+            </div>
+            <div class="wang-field">
+              <label>账户角色</label>
+              <input class="wang-input" type="text" id="wangProfileRole" disabled />
+            </div>
+          </div>
+          <div class="wang-profile-actions">
+            <button class="wang-btn wang-btn-primary" type="submit"><i class="bi bi-check2"></i> 保存修改</button>
+            <a class="wang-btn" href="favorite.html">我的收藏</a>
+            <a class="wang-btn" href="cart.html">我的购物车</a>
+          </div>
+        </form>
+
+        <h2 style="margin-top:30px"><i class="bi bi-clock-history"></i> 最近浏览</h2>
+        <div class="wang-goods-grid" id="wangHistoryGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+      </main>
+    </div>
+
+    <div id="wangProfileEmpty" class="wang-hidden"></div>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_profile.js"></script>
+</body>
+</html>

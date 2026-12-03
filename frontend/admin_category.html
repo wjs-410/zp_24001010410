@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台分类管理
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>分类管理 - 京选商城后台</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_admin.css" />
+</head>
+<body class="wang-admin-body">
+  <div class="wang-admin-layout">
+    <aside class="wang-admin-side"></aside>
+
+    <main class="wang-admin-main">
+      <div class="wang-admin-top">
+        <h2>分类管理</h2>
+        <div class="wang-admin-user"></div>
+      </div>
+
+      <div class="wang-admin-filter-bar">
+        <input class="wang-input" type="text" id="wangCatKeyword" placeholder="搜索分类名称" />
+        <select class="wang-select" id="wangCatLevel">
+          <option value="">全部层级</option>
+          <option value="1">一级分类</option>
+          <option value="2">二级分类</option>
+        </select>
+        <button class="wang-btn wang-btn-primary wang-btn-sm" type="button" id="wangCatSearch"><i class="bi bi-search"></i> 查询</button>
+        <button class="wang-btn wang-btn-sm" type="button" id="wangCatReset">重置</button>
+        <button class="wang-btn wang-btn-primary wang-btn-sm" type="button" id="wangCatAdd" style="margin-left:auto"><i class="bi bi-plus-lg"></i> 新增分类</button>
+      </div>
+
+      <div class="wang-admin-table-wrap">
+        <table class="wang-table">
+          <thead>
+            <tr><th>ID</th><th>分类名称</th><th>上级分类</th><th>层级</th><th>排序</th><th>图标</th><th>创建时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="wangCatTbody"></tbody>
+        </table>
+        <div class="wang-admin-empty wang-hidden" id="wangCatEmpty"><i class="bi bi-inbox"></i>暂无分类数据</div>
+      </div>
+      <div class="wang-pagination" id="wangCatPagination"></div>
+    </main>
+  </div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_admin.js"></script>
+  <script src="js/wang_admin_category.js"></script>
+</body>
+</html>

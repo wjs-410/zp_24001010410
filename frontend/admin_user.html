@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台用户管理
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>用户管理 - 京选商城后台</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_admin.css" />
+</head>
+<body class="wang-admin-body">
+  <div class="wang-admin-layout">
+    <aside class="wang-admin-side"></aside>
+
+    <main class="wang-admin-main">
+      <div class="wang-admin-top">
+        <h2>用户管理</h2>
+        <div class="wang-admin-user"></div>
+      </div>
+
+      <div class="wang-admin-filter-bar">
+        <input class="wang-input" type="text" id="wangUserKeyword" placeholder="搜索用户名" />
+        <select class="wang-select" id="wangUserRole">
+          <option value="">全部角色</option>
+          <option value="user">普通用户</option>
+          <option value="admin">管理员</option>
+        </select>
+        <button class="wang-btn wang-btn-primary wang-btn-sm" type="button" id="wangUserSearch"><i class="bi bi-search"></i> 查询</button>
+        <button class="wang-btn wang-btn-sm" type="button" id="wangUserReset">重置</button>
+        <button class="wang-btn wang-btn-primary wang-btn-sm" type="button" id="wangUserAdd" style="margin-left:auto"><i class="bi bi-plus-lg"></i> 新增用户资料</button>
+      </div>
+
+      <div class="wang-admin-table-wrap">
+        <table class="wang-table">
+          <thead>
+            <tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>注册时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="wangUserTbody"></tbody>
+        </table>
+        <div class="wang-admin-empty wang-hidden" id="wangUserEmpty"><i class="bi bi-inbox"></i>暂无用户数据</div>
+      </div>
+      <div class="wang-pagination" id="wangUserPagination"></div>
+    </main>
+  </div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_admin.js"></script>
+  <script src="js/wang_admin_user.js"></script>
+</body>
+</html>

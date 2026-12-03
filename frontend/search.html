@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：搜索结果页
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>搜索 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_shop.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-crumb">
+      <a href="index.html">首页</a><span>/</span><a href="search.html">搜索</a><span id="wangSearchCrumb"></span>
+    </div>
+
+    <div class="wang-filter">
+      <div class="wang-filter-row">
+        <span class="wang-filter-label">搜索历史</span>
+        <div class="wang-filter-options" id="wangHistory"></div>
+      </div>
+      <div class="wang-filter-row">
+        <span class="wang-filter-label">热门搜索</span>
+        <div class="wang-filter-options" id="wangHotWords"></div>
+      </div>
+    </div>
+
+    <div class="wang-sortbar" id="wangSearchSort">
+      <button type="button" data-sort="default" class="is-active">综合</button>
+      <button type="button" data-sort="salesDesc">销量</button>
+      <button type="button" data-sort="priceAsc">价格从低到高</button>
+      <button type="button" data-sort="priceDesc">价格从高到低</button>
+      <span class="wang-sortbar-info" id="wangSearchInfo">请输入关键词</span>
+    </div>
+
+    <div class="wang-goods-grid" id="wangSearchGrid"></div>
+    <div class="wang-pagination" id="wangSearchPagination"></div>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_search.js"></script>
+</body>
+</html>

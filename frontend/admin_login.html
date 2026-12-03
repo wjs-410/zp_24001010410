@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台登录
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>商家后台登录 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_admin.css" />
+</head>
+<body>
+  <div class="wang-admin-login">
+    <div class="wang-admin-login-card">
+      <aside class="wang-admin-login-aside">
+        <h2>京选商城<br />商家管理后台</h2>
+        <p>统一管理商品、分类与用户，实时查看经营数据。</p>
+        <ul>
+          <li><i class="bi bi-check-circle"></i> 商品 / 分类 / 用户 CRUD</li>
+          <li><i class="bi bi-check-circle"></i> 数据仪表盘可视化</li>
+          <li><i class="bi bi-check-circle"></i> 管理员权限校验</li>
+          <li><i class="bi bi-check-circle"></i> Supabase 实时数据库</li>
+        </ul>
+      </aside>
+
+      <div class="wang-admin-login-main">
+        <h1>管理员登录</h1>
+        <p class="wang-auth-desc">仅限管理员账号访问后台</p>
+
+        <form id="wangAdminLoginForm" autocomplete="off">
+          <div class="wang-field">
+            <label for="wangAdminEmail">管理员邮箱</label>
+            <input class="wang-input" type="email" id="wangAdminEmail" value="admin@wang.shop" />
+          </div>
+          <div class="wang-field">
+            <label for="wangAdminPassword">密码</label>
+            <input class="wang-input" type="password" id="wangAdminPassword" placeholder="请输入管理员密码" />
+            <p class="wang-field-error wang-hidden" id="wangAdminError"></p>
+          </div>
+          <button class="wang-btn wang-btn-primary wang-btn-block" type="submit" id="wangAdminSubmit">进入后台</button>
+        </form>
+
+        <a class="wang-admin-back" href="index.html"><i class="bi bi-arrow-left"></i> 返回商城首页</a>
+        <p class="wang-auth-switch" style="margin-top:10px">测试管理员：admin@wang.shop / Wang123456</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_admin_login.js"></script>
+</body>
+</html>

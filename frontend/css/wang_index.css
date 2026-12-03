@@ -1,0 +1,482 @@
+/*
+姓名：wangjiashi | 学号：24001010410
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：首页样式（首屏、分类菜单、轮播、秒杀、推荐、页面导航）
+*/
+
+.wang-home {
+  background: #f4f4f4;
+}
+
+/* ============ 首屏 ============ */
+.wang-hero {
+  position: relative;
+  padding: 18px 0 10px;
+  background: linear-gradient(180deg, #ffe9e6 0%, #f4f4f4 100%);
+  overflow: hidden;
+}
+
+.wang-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.wang-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  gap: 12px;
+  height: 420px;
+}
+
+/* 分类菜单 */
+.wang-cat-menu {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--wang-radius);
+  padding: 12px 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.wang-cat-menu h3 {
+  padding: 0 18px 10px;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #f2f2f2;
+  margin-bottom: 6px;
+}
+
+.wang-cat-menu ul {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.wang-cat-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: #444;
+  transition: all var(--wang-transition);
+}
+
+.wang-cat-menu li a i {
+  color: #ff8b80;
+}
+
+.wang-cat-menu li a:hover {
+  background: #fff4f3;
+  color: var(--wang-red);
+  padding-left: 22px;
+}
+
+/* 轮播 */
+.wang-banner {
+  position: relative;
+  border-radius: var(--wang-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(225, 37, 27, 0.16);
+}
+
+.wang-banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.wang-banner-item {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wang-banner-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wang-banner-copy {
+  position: absolute;
+  left: 42px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.wang-banner-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.wang-banner-copy h2 {
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+}
+
+.wang-banner-copy p {
+  margin-top: 12px;
+  font-size: 15px;
+  opacity: 0.92;
+}
+
+.wang-banner-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 28px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--wang-red);
+  font-weight: 700;
+  transition: transform var(--wang-transition), box-shadow var(--wang-transition);
+}
+
+.wang-banner-btn:hover {
+  color: var(--wang-red);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.wang-banner-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.wang-banner-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all var(--wang-transition);
+}
+
+.wang-banner-dots button.is-active {
+  width: 22px;
+  border-radius: 5px;
+  background: #fff;
+  animation: wang-pulse 1.6s ease-in-out infinite;
+}
+
+.wang-banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 52px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  font-size: 18px;
+  opacity: 0;
+  transition: all var(--wang-transition);
+}
+
+.wang-banner:hover .wang-banner-arrow {
+  opacity: 1;
+}
+
+.wang-banner-arrow:hover {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.wang-banner-arrow.is-prev {
+  left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.wang-banner-arrow.is-next {
+  right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+/* 右侧面板 */
+.wang-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wang-user-card {
+  background: #fff;
+  border-radius: var(--wang-radius);
+  padding: 18px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.wang-user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd4cf, #ffb1a8);
+  color: #fff;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wang-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wang-user-info p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.wang-user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wang-user-actions .wang-btn {
+  height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.wang-user-links {
+  background: #fff;
+  border-radius: var(--wang-radius);
+  padding: 14px 8px;
+  display: flex;
+  justify-content: space-around;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.wang-user-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.wang-user-links a i {
+  font-size: 20px;
+  color: var(--wang-red);
+}
+
+.wang-notice {
+  flex: 1;
+  background: #fff;
+  border-radius: var(--wang-radius);
+  padding: 14px 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.wang-notice h4 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.wang-notice li {
+  font-size: 12px;
+  color: #666;
+  line-height: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wang-notice li span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #fff1f0;
+  color: var(--wang-red);
+  font-size: 10px;
+}
+
+/* ============ 服务入口 ============ */
+.wang-service-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wang-service-row a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 8px;
+  background: #fff;
+  border-radius: var(--wang-radius);
+  color: #333;
+  transition: all var(--wang-transition);
+}
+
+.wang-service-row a:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--wang-shadow-hover);
+  color: var(--wang-red);
+}
+
+.wang-service-row a i {
+  font-size: 24px;
+  color: var(--wang-red);
+  margin-bottom: 4px;
+}
+
+.wang-service-row a strong {
+  font-size: 14px;
+}
+
+.wang-service-row a span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ============ 秒杀 ============ */
+.wang-seckill-clock {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.wang-seckill-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.wang-seckill-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--wang-radius);
+  background: #fff7f6;
+  transition: all var(--wang-transition);
+}
+
+.wang-seckill-item:hover {
+  background: #fff1f0;
+  transform: translateY(-3px);
+}
+
+.wang-seckill-item img {
+  width: 86px;
+  height: 86px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.wang-seckill-item h4 {
+  font-size: 13px;
+  line-height: 1.5;
+  height: 40px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.wang-seckill-item .wang-price {
+  font-size: 16px;
+  margin-top: 6px;
+  display: block;
+}
+
+.wang-seckill-item del {
+  font-size: 11px;
+  color: #999;
+  margin-left: 4px;
+}
+
+/* ============ 楼层 tabs ============ */
+.wang-floor-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.wang-floor-tabs button {
+  padding: 6px 16px;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  transition: all var(--wang-transition);
+}
+
+.wang-floor-tabs button:hover {
+  border-color: var(--wang-red);
+  color: var(--wang-red);
+}
+
+.wang-floor-tabs button.is-active {
+  border-color: var(--wang-red);
+  background: var(--wang-red);
+  color: #fff;
+}
+
+/* ============ 页面导航 ============ */
+.wang-page-links {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.wang-page-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1px solid #f0f0f0;
+  border-radius: var(--wang-radius);
+  background: #fafafa;
+  color: #444;
+  font-size: 14px;
+  transition: all var(--wang-transition);
+}
+
+.wang-page-links a i {
+  color: var(--wang-red);
+  font-size: 18px;
+}
+
+.wang-page-links a:hover {
+  background: #fff;
+  border-color: var(--wang-red);
+  color: var(--wang-red);
+  transform: translateY(-3px);
+  box-shadow: var(--wang-shadow-hover);
+}

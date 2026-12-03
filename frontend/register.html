@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：注册
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>注册 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-auth-wrap">
+      <div class="wang-auth-card">
+        <aside class="wang-auth-aside">
+          <h2>加入京选<br />开启品质生活</h2>
+          <p>注册即可享受新人优惠、购物车同步与专属客服服务。</p>
+          <ul>
+            <li><i class="bi bi-gift"></i> 新人注册享 20 元优惠券</li>
+            <li><i class="bi bi-truck"></i> 满 99 元包邮</li>
+            <li><i class="bi bi-shield-check"></i> 正品保障</li>
+            <li><i class="bi bi-robot"></i> AI 客服随时解答</li>
+          </ul>
+        </aside>
+
+        <div class="wang-auth-main">
+          <h1>注册账号</h1>
+          <p class="wang-auth-desc">填写邮箱与密码，立即创建京选商城账号</p>
+
+          <form id="wangRegisterForm" autocomplete="off">
+            <div class="wang-field">
+              <label for="wangRegEmail">邮箱</label>
+              <input class="wang-input" type="email" id="wangRegEmail" placeholder="请输入常用邮箱" />
+              <p class="wang-field-error wang-hidden" id="wangRegEmailError"></p>
+            </div>
+            <div class="wang-field">
+              <label for="wangRegNickname">昵称</label>
+              <input class="wang-input" type="text" id="wangRegNickname" placeholder="给自己起个昵称（选填）" maxlength="20" />
+            </div>
+            <div class="wang-field">
+              <label for="wangRegPassword">密码</label>
+              <input class="wang-input" type="password" id="wangRegPassword" placeholder="至少 6 位字符" />
+              <p class="wang-field-error wang-hidden" id="wangRegPasswordError"></p>
+            </div>
+            <div class="wang-field">
+              <label for="wangRegPassword2">确认密码</label>
+              <input class="wang-input" type="password" id="wangRegPassword2" placeholder="请再次输入密码" />
+              <p class="wang-field-error wang-hidden" id="wangRegPassword2Error"></p>
+            </div>
+            <button class="wang-btn wang-btn-primary wang-btn-block" type="submit" id="wangRegisterSubmit">注 册</button>
+          </form>
+
+          <p class="wang-auth-switch">已有账号？<a href="login.html" class="wang-red">直接登录</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_auth.js"></script>
+</body>
+</html>

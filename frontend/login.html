@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：登录
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>登录 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-auth-wrap">
+      <div class="wang-auth-card">
+        <aside class="wang-auth-aside">
+          <h2>欢迎回到<br />京选商城</h2>
+          <p>登录后可同步购物车、收藏与个人资料，享受更顺畅的购物体验。</p>
+          <ul>
+            <li><i class="bi bi-check-circle"></i> 正品保障，假一赔十</li>
+            <li><i class="bi bi-check-circle"></i> 满 99 元包邮</li>
+            <li><i class="bi bi-check-circle"></i> 七天无理由退货</li>
+            <li><i class="bi bi-check-circle"></i> AI 智能客服在线</li>
+          </ul>
+        </aside>
+
+        <div class="wang-auth-main">
+          <h1>账号登录</h1>
+          <p class="wang-auth-desc">使用邮箱和密码登录京选商城</p>
+
+          <form id="wangLoginForm" autocomplete="off">
+            <div class="wang-field">
+              <label for="wangLoginEmail">邮箱</label>
+              <input class="wang-input" type="email" id="wangLoginEmail" placeholder="请输入邮箱，如 admin@wang.shop" />
+              <p class="wang-field-error wang-hidden" id="wangLoginEmailError"></p>
+            </div>
+            <div class="wang-field">
+              <label for="wangLoginPassword">密码</label>
+              <input class="wang-input" type="password" id="wangLoginPassword" placeholder="请输入密码" />
+              <p class="wang-field-error wang-hidden" id="wangLoginPasswordError"></p>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <label class="wang-check"><input type="checkbox" id="wangLoginRemember" checked /> 记住登录状态</label>
+              <a href="register.html" style="font-size:13px">还没有账号？去注册</a>
+            </div>
+            <button class="wang-btn wang-btn-primary wang-btn-block" type="submit" id="wangLoginSubmit">登 录</button>
+          </form>
+
+          <p class="wang-auth-switch">管理员账号：admin@wang.shop / Wang123456</p>
+          <p class="wang-auth-switch" style="margin-top:4px">登录即表示同意《京选商城用户协议》</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_auth.js"></script>
+</body>
+</html>

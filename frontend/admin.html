@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台数据仪表盘
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>数据仪表盘 - 京选商城后台</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_admin.css" />
+</head>
+<body class="wang-admin-body">
+  <div class="wang-admin-layout">
+    <aside class="wang-admin-side"></aside>
+
+    <main class="wang-admin-main">
+      <div class="wang-admin-top">
+        <h2>数据仪表盘</h2>
+        <div class="wang-admin-user"></div>
+      </div>
+
+      <div class="wang-stat-grid" id="wangStatGrid">
+        <div class="wang-stat-card"><i class="bi bi-box-seam"></i><h4>商品总数</h4><strong id="wangStatGoods">-</strong></div>
+        <div class="wang-stat-card"><i class="bi bi-people"></i><h4>用户总数</h4><strong id="wangStatUsers">-</strong></div>
+        <div class="wang-stat-card"><i class="bi bi-cart-check"></i><h4>购物车记录</h4><strong id="wangStatCarts">-</strong></div>
+        <div class="wang-stat-card"><i class="bi bi-graph-up-arrow"></i><h4>累计销量</h4><strong id="wangStatSales">-</strong></div>
+      </div>
+
+      <div class="wang-admin-chart-row">
+        <div class="wang-panel">
+          <h3>一级分类商品分布</h3>
+          <div class="wang-chart" id="wangChartCategory"></div>
+        </div>
+        <div class="wang-panel">
+          <h3>近 7 天新增商品</h3>
+          <div class="wang-chart" id="wangChartRecent"></div>
+        </div>
+      </div>
+
+      <div class="wang-admin-chart-row">
+        <div class="wang-panel">
+          <h3>商品价格区间分布</h3>
+          <div class="wang-chart" id="wangChartPrice"></div>
+        </div>
+        <div class="wang-panel">
+          <h3>热销商品 Top 6</h3>
+          <div class="wang-chart" id="wangChartHot"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_admin.js"></script>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/wang_admin_dashboard.js"></script>
+</body>
+</html>

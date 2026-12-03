@@ -1,0 +1,218 @@
+/*
+姓名：wangjiashi | 学号：24001010410
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：后台管理样式（登录页、侧边栏、表格工具条、编辑弹窗）
+*/
+
+.wang-admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 20%, #3a4152 0%, #1f2430 55%, #151922 100%);
+  padding: 30px;
+}
+
+.wang-admin-login-card {
+  display: flex;
+  width: 860px;
+  max-width: 100%;
+  min-height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.wang-admin-login-aside {
+  width: 380px;
+  padding: 50px 40px;
+  color: #fff;
+  background: linear-gradient(155deg, #ff5a3c, #b81a13);
+}
+
+.wang-admin-login-aside h2 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.wang-admin-login-aside p {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: 0.9;
+}
+
+.wang-admin-login-aside ul {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 2.2;
+  opacity: 0.92;
+}
+
+.wang-admin-login-main {
+  flex: 1;
+  padding: 50px 46px;
+}
+
+.wang-admin-login-main h1 {
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.wang-admin-login-main .wang-auth-desc {
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--wang-text-3);
+}
+
+.wang-admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #999;
+}
+
+.wang-admin-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.wang-admin-menu .wang-admin-menu-title {
+  padding: 16px 22px 6px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #7d8494;
+}
+
+.wang-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wang-admin-user strong {
+  font-size: 14px;
+}
+
+.wang-admin-user span {
+  display: block;
+  font-size: 12px;
+  color: #999;
+}
+
+.wang-admin-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.wang-admin-filter-bar .wang-input,
+.wang-admin-filter-bar .wang-select {
+  width: 200px;
+  height: 36px;
+}
+
+.wang-admin-table-wrap {
+  background: #fff;
+  border-radius: 10px;
+  overflow-x: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.wang-admin-table-wrap .wang-table {
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 900px;
+}
+
+.wang-admin-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.wang-admin-actions button {
+  padding: 4px 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  font-size: 12px;
+  transition: all var(--wang-transition);
+}
+
+.wang-admin-actions button:hover {
+  border-color: var(--wang-red);
+  color: var(--wang-red);
+}
+
+.wang-admin-actions button.is-danger:hover {
+  border-color: var(--wang-red);
+  background: var(--wang-red);
+  color: #fff;
+}
+
+.wang-admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.wang-admin-form-grid .is-full {
+  grid-column: 1 / -1;
+}
+
+.wang-admin-modal .wang-modal {
+  width: 640px;
+}
+
+.wang-admin-empty {
+  padding: 56px 0;
+  text-align: center;
+  color: #999;
+}
+
+.wang-admin-empty i {
+  display: block;
+  font-size: 44px;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+.wang-admin-chart-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.wang-admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #666;
+}
+
+.wang-admin-topbar-right a {
+  color: #666;
+}
+
+.wang-admin-topbar-right a:hover {
+  color: var(--wang-red);
+}
+
+@media (max-width: 1360px) {
+  .wang-admin-side {
+    width: 190px;
+  }
+}

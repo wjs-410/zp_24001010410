@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：商品详情页（?id= 传参）
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>商品详情 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_shop.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-crumb" id="wangDetailCrumb">
+      <a href="index.html">首页</a><span>/</span><a href="list.html">商品列表</a>
+    </div>
+
+    <div class="wang-detail" id="wangDetailBox">
+      <div class="wang-gallery">
+        <div class="wang-gallery-main" id="wangGalleryMain">
+          <img src="images/goods/placeholder.jpg" alt="商品图" id="wangGalleryImg" />
+          <div class="wang-zoom-lens" id="wangZoomLens"></div>
+        </div>
+        <div class="wang-zoom-panel" id="wangZoomPanel"></div>
+        <div class="wang-gallery-thumbs" id="wangGalleryThumbs"></div>
+      </div>
+
+      <div class="wang-detail-info">
+        <h1 id="wangDetailTitle">加载中…</h1>
+        <p class="wang-detail-sub" id="wangDetailSub"></p>
+
+        <div class="wang-detail-price-box">
+          <span class="wang-price"><small>¥</small><span id="wangDetailPrice">0.00</span>
+            <del id="wangDetailOriginal"></del>
+          </span>
+          <div class="wang-detail-stats">
+            <span>累计销量 <b id="wangDetailSales">0</b></span>
+            <span>库存 <b id="wangDetailStock">0</b></span>
+            <span><i class="bi bi-truck"></i> 满 99 元包邮</span>
+          </div>
+        </div>
+
+        <div class="wang-detail-tags" id="wangDetailTags"></div>
+
+        <div class="wang-service-line">
+          <span><i class="bi bi-shield-check"></i>正品保障</span>
+          <span><i class="bi bi-arrow-repeat"></i>七天无理由</span>
+          <span><i class="bi bi-lightning-charge"></i>极速发货</span>
+          <span><i class="bi bi-credit-card"></i>货到付款</span>
+        </div>
+
+        <div style="margin-top:24px;display:flex;align-items:center;gap:16px">
+          <span style="font-size:13px;color:#999">数量</span>
+          <div class="wang-qty">
+            <button type="button" id="wangQtyMinus">-</button>
+            <input type="number" id="wangQtyInput" value="1" min="1" max="99" />
+            <button type="button" id="wangQtyPlus">+</button>
+          </div>
+        </div>
+
+        <div class="wang-buy-row">
+          <button class="wang-btn wang-btn-primary" type="button" id="wangAddCart"><i class="bi bi-cart-plus"></i> 加入购物车</button>
+          <button class="wang-btn wang-buy-orange" type="button" id="wangBuyNow"><i class="bi bi-lightning-charge"></i> 立即购买</button>
+          <button class="wang-btn" type="button" id="wangFavBtn"><i class="bi bi-heart"></i> 收藏</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wang-detail-tabs" id="wangDetailTabs">
+      <button type="button" class="is-active" data-tab="desc">商品详情</button>
+      <button type="button" data-tab="spec">规格参数</button>
+      <button type="button" data-tab="service">售后说明</button>
+    </div>
+
+    <div class="wang-detail-panel" id="wangDetailPanel"></div>
+
+    <section class="wang-section" style="margin-top:18px">
+      <div class="wang-section-head">
+        <h2 class="wang-section-title">相关推荐</h2>
+        <a class="wang-section-more" href="list.html">更多商品 <i class="bi bi-chevron-right"></i></a>
+      </div>
+      <div class="wang-goods-grid" id="wangRelatedGrid"></div>
+    </section>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_detail.js"></script>
+</body>
+</html>

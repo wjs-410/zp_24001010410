@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：购物车
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>我的购物车 - 京选商城</title>
+  <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_shop.css" />
+</head>
+<body>
+  <div id="wangHeader"></div>
+
+  <div class="wang-container">
+    <div class="wang-crumb">
+      <a href="index.html">首页</a><span>/</span><a href="cart.html">我的购物车</a>
+    </div>
+
+    <div id="wangCartBox">
+      <div class="wang-cart-list">
+        <div class="wang-cart-head">
+          <label class="wang-check"><input type="checkbox" id="wangCartAll" /> 全选</label>
+          <span>商品信息</span>
+          <span>单价</span>
+          <span>数量</span>
+          <span>小计</span>
+          <span>操作</span>
+        </div>
+        <div id="wangCartRows"></div>
+      </div>
+
+      <div class="wang-cart-bar" id="wangCartBar">
+        <label class="wang-check"><input type="checkbox" id="wangCartAllBottom" /> 全选</label>
+        <button class="wang-cart-del" type="button" id="wangCartRemoveChecked"><i class="bi bi-trash"></i> 删除选中</button>
+        <span class="wang-muted" id="wangCartSelectedInfo">已选 0 件</span>
+        <div class="wang-cart-total">合计：<strong>¥0.00</strong></div>
+        <button class="wang-btn wang-btn-primary" type="button" id="wangCartCheckout">去结算</button>
+      </div>
+    </div>
+
+    <div id="wangCartEmpty" class="wang-hidden"></div>
+  </div>
+
+  <div id="wangFooter"></div>
+
+  <script src="js/supabase.min.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_cart.js"></script>
+</body>
+</html>

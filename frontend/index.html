@@ -1,99 +1,159 @@
 <!DOCTYPE html>
-<!--
-姓名：wangjiashi | 学号：24001010410
-时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
-项目：天猫网页模仿设计（项目类别：模仿）
--->
 <html lang="zh-CN">
 <head>
+  <!--
+  姓名：wangjiashi | 学号：24001010410
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  页面：京选商城首页（京东风格）
+  -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>天猫网页模仿设计 · 首页</title>
-  <link rel="stylesheet" href="css/yuan_index.css" />
+  <meta name="viewport" content="width=1200" />
+  <title>京选商城 - 品质生活，京选好物</title>
   <link rel="stylesheet" href="fonts/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/wang_common.css" />
+  <link rel="stylesheet" href="css/wang_index.css" />
 </head>
-<body>
-  <!-- Canvas 背景动画 -->
-  <canvas id="yuan_canvas" class="yuan_canvas"></canvas>
-  <div class="yuan_glow yuan_glow--left"></div>
-  <div class="yuan_glow yuan_glow--right"></div>
+<body class="wang-home">
+  <div id="wangHeader"></div>
 
-  <header class="yuan_header">
-    <div class="yuan_brand">
-      <span class="yuan_brand__logo">T</span>
-      <div class="yuan_brand__text">
-        <h1 class="yuan_brand__title">天猫网页模仿设计</h1>
-        <p class="yuan_brand__subtitle">Tmall Web Imitation · 课程实践项目</p>
+  <!-- 首屏 -->
+  <section class="wang-hero">
+    <canvas id="wangHeroCanvas" class="wang-hero-canvas"></canvas>
+    <div class="wang-container wang-hero-inner">
+      <!-- 左侧分类 -->
+      <aside class="wang-cat-menu">
+        <h3><i class="bi bi-list-ul"></i> 商品分类</h3>
+        <ul id="wangCatMenu"></ul>
+      </aside>
+
+      <!-- 中间轮播 -->
+      <div class="wang-banner">
+        <div class="wang-banner-track" id="wangBannerTrack">
+          <a class="wang-banner-item" href="list.html?sort=salesDesc">
+            <img src="images/banners/b1.jpg" alt="新品首发" />
+            <div class="wang-banner-copy">
+              <span class="wang-banner-tag">新品首发</span>
+              <h2>旗舰数码 焕新登场</h2>
+              <p>轻薄笔记本 / 5G 手机 / 降噪耳机 低至 8 折</p>
+              <span class="wang-banner-btn">立即抢购</span>
+            </div>
+          </a>
+          <a class="wang-banner-item" href="list.html?categoryId=12">
+            <img src="images/banners/b2.jpg" alt="家电焕新" />
+            <div class="wang-banner-copy">
+              <span class="wang-banner-tag">家电焕新</span>
+              <h2>一级能效 静享清凉</h2>
+              <p>空调 / 洗衣机 / 料理机 满 2000 减 200</p>
+              <span class="wang-banner-btn">查看会场</span>
+            </div>
+          </a>
+          <a class="wang-banner-item" href="list.html?categoryId=16">
+            <img src="images/banners/b3.jpg" alt="美妆个护" />
+            <div class="wang-banner-copy">
+              <span class="wang-banner-tag">美妆个护</span>
+              <h2>秋冬护肤 第二件半价</h2>
+              <p>烟酰胺精华 / 修护面霜 / 每日坚果 精选好物</p>
+              <span class="wang-banner-btn">马上逛逛</span>
+            </div>
+          </a>
+        </div>
+        <div class="wang-banner-dots" id="wangBannerDots"></div>
+        <button class="wang-banner-arrow is-prev" id="wangBannerPrev" type="button"><i class="bi bi-chevron-left"></i></button>
+        <button class="wang-banner-arrow is-next" id="wangBannerNext" type="button"><i class="bi bi-chevron-right"></i></button>
+      </div>
+
+      <!-- 右侧信息 -->
+      <aside class="wang-hero-side">
+        <div class="wang-user-card">
+          <div class="wang-user-avatar"><i class="bi bi-person-circle"></i></div>
+          <div class="wang-user-info">
+            <p id="wangHeroGreeting">Hi，欢迎来到京选商城</p>
+            <div class="wang-user-actions">
+              <a class="wang-btn wang-btn-sm" href="login.html">登录</a>
+              <a class="wang-btn wang-btn-sm wang-btn-ghost" href="register.html">注册</a>
+            </div>
+          </div>
+        </div>
+        <div class="wang-user-links">
+          <a href="cart.html"><i class="bi bi-cart3"></i><span>购物车</span></a>
+          <a href="favorite.html"><i class="bi bi-heart"></i><span>我的收藏</span></a>
+          <a href="profile.html"><i class="bi bi-person-gear"></i><span>个人中心</span></a>
+        </div>
+        <div class="wang-notice">
+          <h4><i class="bi bi-megaphone"></i> 商城公告</h4>
+          <ul>
+            <li><span>NEW</span> 新人注册即享 20 元无门槛优惠券</li>
+            <li><span>HOT</span> 数码会场满 2000 减 100</li>
+            <li><span>NEW</span> 京选快递 满 99 元包邮</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 服务入口 -->
+  <div class="wang-container">
+    <div class="wang-service-row">
+      <a href="list.html?hot=1"><i class="bi bi-lightning-charge"></i><strong>京选秒杀</strong><span>限时低价</span></a>
+      <a href="list.html?isNew=1"><i class="bi bi-stars"></i><strong>新品首发</strong><span>抢先体验</span></a>
+      <a href="list.html?sort=salesDesc"><i class="bi bi-fire"></i><strong>热销榜单</strong><span>人气之选</span></a>
+      <a href="list.html?categoryId=14"><i class="bi bi-bag-heart"></i><strong>服饰好物</strong><span>当季上新</span></a>
+      <a href="profile.html"><i class="bi bi-gift"></i><strong>会员福利</strong><span>专属权益</span></a>
+    </div>
+  </div>
+
+  <!-- 秒杀楼层 -->
+  <section class="wang-container wang-section">
+    <div class="wang-section-head">
+      <h2 class="wang-section-title">京选秒杀 <span class="wang-seckill-clock" id="wangSeckillClock">00:00:00</span></h2>
+      <a class="wang-section-more" href="list.html?hot=1">更多秒杀 <i class="bi bi-chevron-right"></i></a>
+    </div>
+    <div class="wang-seckill-list" id="wangSeckillList"></div>
+  </section>
+
+  <!-- 推荐楼层 -->
+  <section class="wang-container wang-section">
+    <div class="wang-section-head">
+      <h2 class="wang-section-title">为你推荐</h2>
+      <div class="wang-floor-tabs" id="wangFloorTabs">
+        <button class="is-active" data-tab="default" type="button">综合推荐</button>
+        <button data-tab="salesDesc" type="button">销量优先</button>
+        <button data-tab="priceAsc" type="button">价格从低到高</button>
+        <button data-tab="newest" type="button">最新上架</button>
       </div>
     </div>
-    <ul class="yuan_meta" aria-label="项目信息">
-      <li class="yuan_meta__item"><span class="yuan_meta__label">姓名</span>wangjiashi</li>
-      <li class="yuan_meta__item"><span class="yuan_meta__label">学号</span>24001010410</li>
-      <li class="yuan_meta__item yuan_meta__item--tag"><span class="yuan_meta__label">类别</span>模仿</li>
-    </ul>
-  </header>
+    <div class="wang-goods-grid" id="wangRecommendGrid"></div>
+    <div style="text-align:center;margin-top:20px">
+      <a class="wang-btn wang-btn-ghost" href="list.html">查看全部商品 <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </section>
 
-  <main class="yuan_main">
-    <section class="yuan_intro">
-      <p class="yuan_intro__eyebrow">PROJECT NAVIGATION</p>
-      <h2 class="yuan_intro__title">页面导航</h2>
-      <p class="yuan_intro__desc">
-        本项目基于原生 HTML / CSS / JavaScript 与 Supabase 构建，
-        下列为本项目所有已完成页面的入口，后续新增页面将在此处追加超链接。
-      </p>
-    </section>
+  <!-- 快速入口（页面导航） -->
+  <section class="wang-container wang-section">
+    <div class="wang-section-head">
+      <h2 class="wang-section-title">页面导航</h2>
+      <span class="wang-muted">课程要求：首页提供全部页面入口</span>
+    </div>
+    <div class="wang-page-links">
+      <a href="list.html"><i class="bi bi-grid"></i>商品列表</a>
+      <a href="search.html"><i class="bi bi-search"></i>搜索结果</a>
+      <a href="category.html"><i class="bi bi-diagram-3"></i>分类页</a>
+      <a href="cart.html"><i class="bi bi-cart3"></i>购物车</a>
+      <a href="favorite.html"><i class="bi bi-heart"></i>我的收藏</a>
+      <a href="login.html"><i class="bi bi-box-arrow-in-right"></i>登录</a>
+      <a href="register.html"><i class="bi bi-person-plus"></i>注册</a>
+      <a href="profile.html"><i class="bi bi-person-gear"></i>个人中心</a>
+      <a href="admin_login.html"><i class="bi bi-shield-lock"></i>后台登录</a>
+    </div>
+  </section>
 
-    <figure class="yuan_hero_media">
-      <img class="yuan_hero_media__img" src="images/hero-banner.jpg" alt="天猫网页模仿设计视觉横幅" />
-    </figure>
+  <div id="wangFooter"></div>
 
-    <nav class="yuan_nav" aria-label="页面链接导航">
-      <a class="yuan_card" href="index.html">
-        <span class="yuan_card__no"><i class="bi bi-house-door"></i></span>
-        <span class="yuan_card__body">
-          <span class="yuan_card__title">首页</span>
-          <span class="yuan_card__desc">项目介绍与页面导航入口</span>
-        </span>
-        <span class="yuan_card__arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="yuan_card" href="news.html">
-        <span class="yuan_card__no"><i class="bi bi-newspaper"></i></span>
-        <span class="yuan_card__body">
-          <span class="yuan_card__title">新闻列表</span>
-          <span class="yuan_card__desc">天猫与电商行业资讯，支持分类筛选</span>
-        </span>
-        <span class="yuan_card__arrow" aria-hidden="true">→</span>
-      </a>
-
-      <a class="yuan_card" href="database.html">
-        <span class="yuan_card__no"><i class="bi bi-database"></i></span>
-        <span class="yuan_card__body">
-          <span class="yuan_card__title">数据库连接</span>
-          <span class="yuan_card__desc">输入用户名密码，验证数据库连接</span>
-        </span>
-        <span class="yuan_card__arrow" aria-hidden="true">→</span>
-      </a>
-
-      <div class="yuan_card yuan_card--ghost" aria-disabled="true">
-        <span class="yuan_card__no"><i class="bi bi-three-dots"></i></span>
-        <span class="yuan_card__body">
-          <span class="yuan_card__title">更多页面开发中</span>
-          <span class="yuan_card__desc">新增页面完成后会在此追加链接</span>
-        </span>
-        <span class="yuan_card__arrow" aria-hidden="true">···</span>
-      </div>
-    </nav>
-  </main>
-
-  <footer class="yuan_footer">
-    <span>© 2026 天猫网页模仿设计</span>
-    <span class="yuan_footer__sep">·</span>
-    <span>wangjiashi · 24001010410</span>
-  </footer>
-
-  <!-- 本地依赖：supabase-js（cdn 下载到本地） -->
   <script src="js/supabase.min.js"></script>
-  <script src="js/yuan_index.js"></script>
+  <script src="js/wang_supabaseClient.js"></script>
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_ai.js"></script>
+  <script src="js/wang_index.js"></script>
 </body>
 </html>
