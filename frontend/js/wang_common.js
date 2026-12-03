@@ -229,7 +229,7 @@
     return (
       '<article class="wang-goods-card">' +
         '<a class="wang-goods-thumb" href="detail.html?id=' + goods.wang_id + '" title="' + wangApi.escape(goods.wang_title) + '">' +
-          '<img src="' + wangApi.escape(cover) + '" alt="' + wangApi.escape(goods.wang_title) + '" loading="lazy" />' +
+          '<img src="' + wangApi.escape(cover) + '" alt="' + wangApi.escape(goods.wang_title) + '" loading="lazy" onerror="this.onerror=null;this.src=\'images/goods/placeholder.jpg\'" />' +
           '<div class="wang-card-tags">' + tags + '</div>' +
         '</a>' +
         '<div class="wang-goods-body">' +
