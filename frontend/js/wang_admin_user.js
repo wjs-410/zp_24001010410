@@ -24,8 +24,8 @@
       keyword: wangState.keyword,
       keywordField: "wang_username",
       eq: eq,
-      orderField: "wang_id",
-      ascending: true
+      orderField: "wang_created_at",
+      ascending: false
     });
     var data = res.data;
     var list = data.list || [];
