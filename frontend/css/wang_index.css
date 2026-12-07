@@ -257,8 +257,9 @@
 
 .wang-user-actions .wang-btn {
   height: 30px;
-  padding: 0 14px;
+  padding: 0 10px;
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .wang-user-links {
@@ -479,4 +480,160 @@
   color: var(--wang-red);
   transform: translateY(-3px);
   box-shadow: var(--wang-shadow-hover);
+}
+
+/* ================= 首页响应式 ================= */
+@media (max-width: 1200px) {
+  .wang-hero-inner {
+    grid-template-columns: 180px 1fr;
+    height: 380px;
+  }
+
+  .wang-hero-side {
+    display: none;
+  }
+
+  .wang-seckill-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wang-page-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .wang-hero-inner {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .wang-banner {
+    order: 1;
+    height: 300px;
+  }
+
+  .wang-cat-menu {
+    order: 2;
+    padding: 8px;
+  }
+
+  .wang-cat-menu h3 {
+    display: none;
+  }
+
+  .wang-cat-menu ul {
+    display: flex;
+    gap: 6px;
+    max-height: none;
+    padding: 0 2px;
+    overflow-x: auto;
+  }
+
+  .wang-cat-menu ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wang-cat-menu li {
+    flex: 0 0 auto;
+  }
+
+  .wang-cat-menu li a {
+    padding: 7px 12px;
+    border-radius: 14px;
+    background: #fff5f4;
+    white-space: nowrap;
+  }
+
+  .wang-cat-menu li a:hover {
+    padding-left: 12px;
+  }
+
+  .wang-banner-copy {
+    left: 24px;
+  }
+
+  .wang-banner-copy h2 {
+    font-size: 26px;
+  }
+
+  .wang-service-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wang-seckill-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wang-page-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wang-floor-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .wang-hero {
+    padding: 12px 0 8px;
+  }
+
+  .wang-banner {
+    height: 210px;
+  }
+
+  .wang-banner-copy {
+    left: 16px;
+    right: 16px;
+  }
+
+  .wang-banner-copy h2 {
+    font-size: 20px;
+  }
+
+  .wang-banner-copy p {
+    display: none;
+  }
+
+  .wang-banner-tag {
+    margin-bottom: 8px;
+  }
+
+  .wang-banner-btn {
+    margin-top: 12px;
+    padding: 7px 18px;
+    font-size: 13px;
+  }
+
+  .wang-banner-arrow {
+    display: none;
+  }
+
+  .wang-service-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .wang-service-row a {
+    padding: 12px 6px;
+  }
+
+  .wang-seckill-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wang-seckill-item img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .wang-page-links {
+    gap: 10px;
+  }
+
+  .wang-page-links a {
+    padding: 12px;
+    font-size: 13px;
+  }
 }
