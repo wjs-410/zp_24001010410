@@ -180,3 +180,17 @@ e:\gaojiwangyesheji\24001010410 王嘉仕\wangjiashi-project-plan.md`e:\gaojiwan
 ``
 
 - 本次确认的选择：保留 PC 端并加响应式（桌面布局不变，新增手机断点适配）
+---
+
+## 2026-12-07
+
+- 时间：2026-12-07 12:03
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+``text
+管理端首页地址
+加在我的页面中
+``
+
+- 本次确认的选择：加在首页 index.html 的「页面导航」中，入口指向 admin.html
