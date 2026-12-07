@@ -233,7 +233,7 @@ button {
   border: 1px solid var(--wang-border);
   border-radius: 6px;
   box-shadow: var(--wang-shadow);
-  z-index: 60;
+  z-index: 200;
   overflow: hidden;
   display: none;
 }
